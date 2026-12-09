@@ -1,0 +1,13 @@
+{
+  "appId": "com.pulse.activitytracker",
+  "appName": "Pulse",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#000000"
+  },
+  "android": {
+    "backgroundColor": "#000000"
+  }
+}

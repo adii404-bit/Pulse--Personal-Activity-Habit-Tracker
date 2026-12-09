@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" id="metaThemeColor" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Pulse" />
+    <title>Pulse — Personal Activity &amp; Habit Tracker</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Pulse</span>
+            <span class="brand-sub">Personal Activity &amp; Habit Tracker</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="schedule-select-wrap">
+            <select id="scheduleSelect" class="schedule-select" aria-label="Select schedule"></select>
+            <svg class="select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+
+          <button id="editScheduleBtn" class="btn btn-ghost" type="button" title="Edit current schedule">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            Edit
+          </button>
+
+          <button id="newScheduleBtn" class="btn btn-primary" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            New Schedule
+          </button>
+
+          <button id="dataBackupBtn" class="btn btn-icon" type="button" title="Export or import saved progress" aria-label="Export or import data">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </button>
+
+          <button id="themeToggleBtn" class="btn btn-icon" type="button" title="Switch light and dark theme" aria-label="Toggle theme">
+            <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="column-stack" aria-label="Daily checklist">
+          <div class="card card-hero">
+            <div id="demoBanner" class="demo-pill" style="display:none">
+              <span>Sample progress loaded for preview.</span>
+              <button id="clearDemoBtn" type="button">Reset to empty</button>
+            </div>
+
+            <div class="week-strip-bar">
+              <div>
+                <h2 class="card-title" id="checklistHeading">Daily Checklist</h2>
+                <p class="card-subtitle" id="scheduleDescription"></p>
+              </div>
+              <div class="week-strip-nav">
+                <button id="prevStripWeekBtn" class="btn btn-icon" type="button" aria-label="Previous week">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <button id="jumpTodayBtn" class="btn btn-ghost btn-sm" type="button">Today</button>
+                <button id="nextStripWeekBtn" class="btn btn-icon" type="button" aria-label="Next week">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="weekStripDays" class="week-strip-days" role="tablist" aria-label="Days of the week"></div>
+
+            <div class="daily-summary">
+              <div class="daily-summary-info">
+                <div id="selectedDateLabel" class="daily-date-label">Today</div>
+                <div class="daily-count-row">
+                  <span id="dailyPercentValue" class="daily-big-pct tabular">0%</span>
+                  <span id="dailyFractionValue" class="daily-tasks-fraction tabular">0 / 0 tasks done</span>
+                </div>
+                <div class="daily-bar-track">
+                  <div id="dailyBarFill" class="daily-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="progress-ring-wrap" aria-hidden="true">
+                <svg class="progress-ring-svg" viewBox="0 0 68 68">
+                  <defs>
+                    <linearGradient id="cyanRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#67e8f9" />
+                      <stop offset="55%" stop-color="#22d3ee" />
+                      <stop offset="100%" stop-color="#0891b2" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="progress-ring-track" cx="34" cy="34" r="28"></circle>
+                  <circle id="dailyRingFill" class="progress-ring-fill" cx="34" cy="34" r="28"></circle>
+                </svg>
+                <div id="dailyRingText" class="progress-ring-center tabular">0/0</div>
+              </div>
+            </div>
+
+            <div class="streak-strip">
+              <div class="streak-mini">
+                <span class="streak-mini-label">Active Streak</span>
+                <span id="currentStreakVal" class="streak-mini-val tabular">0 days</span>
+              </div>
+              <div class="streak-mini">
+                <span class="streak-mini-label">Best Streak</span>
+                <span id="bestStreakVal" class="streak-mini-val tabular">0 days</span>
+              </div>
+              <div class="streak-mini">
+                <span class="streak-mini-label">100% Days</span>
+                <span id="perfectDaysVal" class="streak-mini-val tabular">0</span>
+              </div>
+            </div>
+
+            <ul id="checklistContainer" class="checklist"></ul>
+
+            <form id="quickAddForm" class="quick-add-form">
+              <input
+                id="quickAddInput"
+                class="input-field"
+                type="text"
+                placeholder="Add everyday activity (e.g. Gym, Sports, Work)..."
+                autocomplete="off"
+                maxlength="60"
+              />
+              <button class="btn btn-primary" type="submit">Add</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="column-stack" aria-label="Progress comparison and analytics">
+          <div class="card">
+            <div class="analytics-toolbar">
+              <div class="segmented" role="tablist" aria-label="Comparison timeframe">
+                <button class="segmented-btn is-active" data-view="week" type="button" role="tab">Week</button>
+                <button class="segmented-btn" data-view="month" type="button" role="tab">Month</button>
+                <button class="segmented-btn" data-view="year" type="button" role="tab">Year</button>
+              </div>
+
+              <div class="period-nav">
+                <button id="prevPeriodBtn" class="btn btn-icon" type="button" aria-label="Previous period">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <span id="periodLabel" class="period-label tabular"></span>
+                <button id="nextPeriodBtn" class="btn btn-icon" type="button" aria-label="Next period">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Completion Rate</div>
+                <div class="kpi-value-row">
+                  <span id="kpiAvgPercent" class="kpi-value tabular">0%</span>
+                  <span id="kpiDeltaBadge" class="delta-badge flat tabular">—</span>
+                </div>
+                <div id="kpiDeltaLabel" class="kpi-sub">vs previous period</div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-label">Tasks Completed</div>
+                <div class="kpi-value-row">
+                  <span id="kpiTasksDone" class="kpi-value tabular">0</span>
+                </div>
+                <div id="kpiTasksPossible" class="kpi-sub tabular">of 0 scheduled</div>
+              </div>
+
+              <div class="kpi-card">
+                <div id="kpiBestTitle" class="kpi-label">Best Day</div>
+                <div class="kpi-value-row">
+                  <span id="kpiBestVal" class="kpi-value tabular">—</span>
+                </div>
+                <div class="kpi-sub">Highest completion</div>
+              </div>
+            </div>
+
+            <div class="chart-header-row">
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch current"></span>Current</span>
+                <span id="prevLegendItem" class="legend-item"><span class="legend-swatch previous"></span>Previous</span>
+              </div>
+
+              <div class="chart-subcontrols">
+                <div id="monthGranularityWrap" class="segmented" style="display:none">
+                  <button class="segmented-btn is-active" data-granularity="day" type="button" style="padding:4px 11px;font-size:0.74rem;">Daily</button>
+                  <button class="segmented-btn" data-granularity="week" type="button" style="padding:4px 11px;font-size:0.74rem;">Weekly</button>
+                </div>
+
+                <button id="compareToggleBtn" class="toggle-compare is-on" type="button" aria-pressed="true">
+                  Compare Previous
+                </button>
+              </div>
+            </div>
+
+            <div id="barChartStage" class="chart-stage">
+              <div class="chart-gridlines" aria-hidden="true">
+                <div class="chart-gridline"><span class="chart-gridline-label tabular">100%</span></div>
+                <div class="chart-gridline"><span class="chart-gridline-label tabular">75%</span></div>
+                <div class="chart-gridline"><span class="chart-gridline-label tabular">50%</span></div>
+                <div class="chart-gridline"><span class="chart-gridline-label tabular">25%</span></div>
+                <div class="chart-gridline"><span class="chart-gridline-label tabular">0%</span></div>
+              </div>
+              <div id="barChartBars" class="chart-bars"></div>
+              <div id="chartTooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="chart-hint">
+              <span id="chartInteractionHint">Hover any bar for details · Click a bar to inspect that day</span>
+              <span id="chartScheduleBadge" class="tabular"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Activity Consistency</h3>
+                <p id="breakdownSubtitle" class="card-subtitle">Completion rate per habit for this period</p>
+              </div>
+            </div>
+            <div id="breakdownList" class="breakdown-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="scheduleModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <h2 id="scheduleModalTitle" class="modal-title">Create New Schedule</h2>
+          <button id="closeScheduleModalBtn" class="btn btn-icon" type="button" aria-label="Close modal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="scheduleNameInput">Schedule Name</label>
+          <input id="scheduleNameInput" class="input-field" type="text" placeholder="e.g. Weekday Routine, Fitness Sprint, Exam Prep" maxlength="48" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="scheduleDescInput">Description (optional)</label>
+          <input id="scheduleDescInput" class="input-field" type="text" placeholder="Short goal or focus for this schedule" maxlength="90" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Quick-Add Everyday Activities</label>
+          <div id="presetChipsContainer" class="preset-chips"></div>
+
+          <label class="form-label">Add Custom Activity</label>
+          <div class="draft-add-row">
+            <input id="draftActName" class="input-field" type="text" placeholder="Activity name (e.g. Gym, Sports)" maxlength="55" />
+            <select id="draftActCategory" class="input-field" aria-label="Activity category"></select>
+            <input id="draftActTarget" class="input-field" type="text" placeholder="Target (45m)" maxlength="24" />
+            <button id="draftAddBtn" class="btn btn-ghost" type="button">Add</button>
+          </div>
+
+          <ul id="draftActivitiesList" class="draft-list"></ul>
+        </div>
+
+        <div class="modal-footer">
+          <button id="deleteScheduleBtn" class="btn btn-danger" type="button" style="display:none">Delete Schedule</button>
+          <div class="modal-footer-right">
+            <button id="cancelScheduleModalBtn" class="btn btn-ghost" type="button">Cancel</button>
+            <button id="saveScheduleBtn" class="btn btn-primary" type="button">Save Schedule</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="backupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+      <div class="modal-dialog" style="max-width:460px">
+        <div class="modal-head">
+          <h2 id="backupModalTitle" class="modal-title">On-Device Storage &amp; Backup</h2>
+          <button id="closeBackupModalBtn" class="btn btn-icon" type="button" aria-label="Close modal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <p id="storageLocationText" class="card-subtitle" style="margin-bottom:18px;font-size:0.86rem;word-break:break-word;">
+          All your schedules and daily check-ins are saved locally on this device. You can also export a JSON backup to transfer between devices.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button id="exportJsonBtn" class="btn btn-primary" type="button" style="width:100%;padding:11px;">
+            Export JSON Backup
+          </button>
+          <label class="btn btn-ghost" style="width:100%;padding:11px;cursor:pointer;">
+            Import JSON Backup
+            <input id="importJsonInput" type="file" accept="application/json" style="display:none" />
+          </label>
+          <button id="resetProgressBtn" class="btn btn-danger" type="button" style="width:100%;padding:10px;margin-top:4px;">
+            Clear Progress for Active Schedule
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

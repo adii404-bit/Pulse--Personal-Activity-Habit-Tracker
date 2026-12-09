@@ -1,0 +1,65 @@
+{
+  "name": "pulse-activity-tracker",
+  "productName": "Pulse",
+  "version": "1.0.0",
+  "description": "Personal activity and habit tracker for macOS, Windows, Linux, iOS, and Android — 100% local on-device storage.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "icons": "bash scripts/build-icons.sh",
+    "build:mac": "electron-builder --mac --publish never",
+    "build:mac-dir": "electron-builder --mac dir --publish never",
+    "build:win": "electron-builder --win --publish never",
+    "build:linux": "electron-builder --linux --publish never",
+    "cap:sync": "npx cap sync",
+    "cap:ios": "npx cap add ios && npx cap sync ios && npx cap open ios",
+    "cap:android": "npx cap add android && npx cap sync android && npx cap open android"
+  },
+  "build": {
+    "appId": "com.pulse.activitytracker",
+    "productName": "Pulse",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "electron/**/*",
+      "www/**/*",
+      "assets/icon.png",
+      "assets/icon.icns",
+      "assets/icon.ico"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.icns",
+      "target": [
+        {
+          "target": "dir",
+          "arch": ["arm64"]
+        }
+      ]
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "category": "Utility",
+      "target": ["AppImage", "deb"]
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  }
+}
